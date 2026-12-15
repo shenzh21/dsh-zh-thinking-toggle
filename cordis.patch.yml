@@ -1,0 +1,4 @@
+# Insert this bundle's Host plugin row into the composed profile.
+- insert:
+    - id: dsh-zh-thinking-toggle
+      name: dsh-zh-thinking-toggle

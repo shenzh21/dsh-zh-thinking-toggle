@@ -1,0 +1,65 @@
+{
+  "name": "dsh-zh-thinking-toggle",
+  "version": "0.1.0",
+  "description": "A per-conversation switch beside the DSH composer that asks the model to reason in Simplified Chinese; default off, persisted in the session log.",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "chinese-thinking",
+    "reasoning-language",
+    "conversation-toggle"
+  ],
+  "author": "shenzh21",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/shenzh21/dsh-zh-thinking-toggle.git"
+  },
+  "homepage": "https://github.com/shenzh21/dsh-zh-thinking-toggle#readme",
+  "bugs": {
+    "url": "https://github.com/shenzh21/dsh-zh-thinking-toggle/issues"
+  },
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "icon.svg",
+    "assets/icon-180.png",
+    "README.md",
+    "docs",
+    "test"
+  ],
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.3.0-rc.2 <0.4.0-0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test test/host.test.mjs",
+    "check": "node --check index.js && node --check client.js && node --test test/host.test.mjs"
+  }
+}

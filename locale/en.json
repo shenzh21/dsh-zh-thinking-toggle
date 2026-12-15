@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Chinese thinking toggle",
+    "description": "Turn on Chinese reasoning per conversation from a switch beside the composer. Off by default, isolated per conversation, and remembered across restarts."
+  }
+}

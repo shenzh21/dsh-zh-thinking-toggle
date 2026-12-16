@@ -1,14 +1,14 @@
-# 本对话中文思考（dsh-zh-thinking-toggle）
+# 中文思考（dsh-zh-thinking-toggle）
 
-在 DSH 输入框的工具行里加一个「本对话中文思考」开关。**只对当前对话生效**：这个对话打开，另一个对话可以保持关闭；新对话默认关闭；开关状态记在该对话的 Session 日志里，刷新页面或重启 DSH 后保留。
+在 DSH 输入框的工具行里加一个「中文思考」开关。**只对当前对话生效**：这个对话打开，另一个对话可以保持关闭；新对话默认关闭；开关状态记在该对话的 Session 日志里，刷新页面或重启 DSH 后保留。
 
 开启后，插件通过一段必需的 user-role 运行时上下文（辅以首尾两段系统提示）要求模型**用简体中文进行内部思考**，不改变最终回复语言。
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-![开启态及手动 status / error 反馈](docs/screenshots/02-enabled-status-feedback.png)
+![输入框工具行中的「中文思考」开关（关闭态）](docs/screenshots/02-composer-switch.png)
 
-> 图中两行 `zh-thinking` 是手动验证 `status` 和非法参数留下的反馈；点击开关本身的成功回执不会显示。
+> 可见标签保持简短，为「中文思考」；仅当前对话的作用域写在悬停提示和 `aria-label` 中。截图里开关为关闭态。
 
 ## 安装
 
@@ -18,7 +18,7 @@
 dsh plugin --profile desktop add github:shenzh21/dsh-zh-thinking-toggle
 ```
 
-也可以在 DSH 的「插件 → 添加插件」中输入 `github:shenzh21/dsh-zh-thinking-toggle`。插件已提交社区插件市场收录；若它出现在插件市场，可直接搜索「本对话中文思考」安装。
+也可以在 DSH 的「插件 → 添加插件」中输入 `github:shenzh21/dsh-zh-thinking-toggle`。插件已提交社区插件市场收录；若它出现在插件市场，可直接搜索「中文思考」安装。
 
 本地开发时，可用 Host 侧的 `plugin_manager install_bundle` 安装本目录。
 
@@ -26,8 +26,8 @@ dsh plugin --profile desktop add github:shenzh21/dsh-zh-thinking-toggle
 
 ## 使用
 
-1. 在任意对话输入框工具行左侧、权限选择器旁找到带滑块的「本对话中文思考」胶囊开关。
-2. 点击打开或关闭。开启时为品牌色，关闭时为中性色；标签直接写明作用域是本对话。悬停提示会说明：只约束模型内部推理使用简体中文，不改变最终回复语言；仅当前对话生效，新对话默认关闭，状态随该对话保存。
+1. 在任意对话输入框工具行左侧、权限选择器旁找到带滑块的「中文思考」胶囊开关。
+2. 点击打开或关闭。开启时为品牌色，关闭时为中性色。标签保持简短，作用域通过悬停提示和 `aria-label` 说明：仅当前对话生效，新对话默认关闭，状态随该对话保存；提示同时说明只约束模型内部推理使用简体中文，不改变最终回复语言。
 3. 其他对话不受影响；新建的对话默认关闭。
 
 也可以在输入框里直接输入斜杠命令：
@@ -115,7 +115,7 @@ dsh plugin --profile desktop add github:shenzh21/dsh-zh-thinking-toggle
 - 提示词只规定语言、边界与必要的严谨性，**不规定思考长度、篇幅或深度**。思考长度由任务复杂度、模型与 `reasoningEffort` 决定。
 - 主要生效通道是 `required` 运行时上下文；它保留在运行时上下文快照里，不是每一步都重复新增一条消息。已经积累了大量英文思考的旧对话，开启后的第一步可能仍受历史惯性影响，通常下一步或新开对话就切换；这是提示词层方案的共同边界。
 - **关闭后模型可能仍会短期用中文思考**：新快照不再含规则，但已经写入历史的中文思考记录还在，模型有上下文风格惯性。实测关闭后下一轮 reasoning 仍是中文。插件不会改写历史；需要立刻回到干净状态时，新开对话最可靠。
-- 隐藏成功回执用的是客户端 `conversation.chat.commandview` 视图层，而不是 Chat 节点可见性过滤层（DSH `0.3.0-rc.2` 未提供公开的 silent-command 钩子）。因此成功的 `on/off` 命令节点在 Chat flow 里仍是一个内容为空的占位项，理论上可能带入少量流间距；当前截图中的消息间距正常。要彻底做到零占位，需要上游提供节点级静默命令接口，或改用不依赖命令事件的持久化通道。
+- 隐藏成功回执用的是客户端 `conversation.chat.commandview` 视图层，而不是 Chat 节点可见性过滤层（DSH `0.3.0-rc.2` 未提供公开的 silent-command 钩子）。因此成功的 `on/off` 命令节点在 Chat flow 里仍是一个内容为空的占位项，理论上可能带入少量流间距；实测消息间距正常。要彻底做到零占位，需要上游提供节点级静默命令接口，或改用不依赖命令事件的持久化通道。
 - 未单独在 Chat / 极简 `complete` 人格下做端到端测试；按 DSH 的组装规则，必需的运行时上下文仍会保留。
 
 ## 验证记录
@@ -128,8 +128,8 @@ dsh plugin --profile desktop add github:shenzh21/dsh-zh-thinking-toggle
 - 关闭：`/zh-thinking off` 成功结算后，开关立即回到关闭态；之后组装的 system 段落全部为空，运行时上下文不再含中文思考规则。该轮 reasoning 仍沿用上文中文，这是历史惯性，不是规则残留。
 - 隔离：同一时间其他对话保持关闭，其每一步组装时本插件三条输入的求值结果均为空；只有显式开启的测试对话获得规则。
 - 插件禁用再启用后，测试对话仍通过会话日志投影恢复为开启态（跨 Host 重载持久化）。
-- 成功回执已隐藏，查询/错误仍可见：最终截图 [02-enabled-status-feedback.png](docs/screenshots/02-enabled-status-feedback.png) 显示开关开启后没有新增成功回执行；手动 `/zh-thinking status` 与非法参数错误仍正常显示。旧的成功回执行也在客户端加载新视图后消失。
-- 根据一轮独立 UI/UX 评审，补充了可见作用域标签「本对话中文思考」、更明确的状态 title、忙碌时显示「切换中…」且用 `aria-disabled` 保持键盘焦点、`role="alert"` 错误与 `:focus-visible` 焦点环；其余评审结论见 [docs/DESIGN.md](docs/DESIGN.md)。
+- 成功回执已隐藏，查询/错误仍可见：真实会话中点击开关开启后没有新增成功回执行；手动 `/zh-thinking status` 与非法参数错误仍正常显示（状态行与红色用法错误）。旧的成功回执行也在客户端加载新视图后消失。最终短标签见上方 [输入框截图](docs/screenshots/02-composer-switch.png)。
+- 根据一轮独立 UI/UX 评审，补充了更明确的状态 title、忙碌时显示「切换中…」且用 `aria-disabled` 保持键盘焦点、`role="alert"` 错误与 `:focus-visible` 焦点环；评审曾建议把作用域放进可见标签（「本对话中文思考」），后按用户反馈改回短标签「中文思考」，作用域由 title / `aria-label` 说明。其余评审结论见 [docs/DESIGN.md](docs/DESIGN.md)。
 - 最终规则文本（已删除所有篇幅/深度措辞）在运行时上下文快照中确认生效；用户随后发「1」时，模型的中文 reasoning 是完整的四句分析，说明思考长短随问题而定，并未被插件压缩或强行拉长。
 - 10 项单元/接线测试全部通过，包含 projection 状态机、失败命令不翻转、父链继承/显式覆盖、两段 section + required context + 命令的接线。
 

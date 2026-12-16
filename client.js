@@ -12,8 +12,8 @@ window.__ModuleLoader__.load({
     const COMMAND_NAME = 'zh-thinking';
 
     const zh = {
-      label: '本对话中文思考',
-      'aria.label': '本对话中文思考',
+      label: '中文思考',
+      'aria.label': '中文思考（仅当前对话）',
       'title.on': '已开启 — 点击关闭本对话的中文思考（只约束内部推理，不改变回复语言）',
       'title.off': '已关闭 — 点击开启本对话的中文思考（只约束内部推理，不改变回复语言）',
       hint: '仅当前对话生效；新对话默认关闭，状态随该对话保存',
@@ -24,8 +24,8 @@ window.__ModuleLoader__.load({
     };
 
     const en = {
-      label: 'This chat: Chinese thinking',
-      'aria.label': 'Chinese thinking for this conversation',
+      label: 'Chinese thinking',
+      'aria.label': 'Chinese thinking (this conversation only)',
       'title.on': 'On — click to turn off Chinese reasoning for this chat (reply language unchanged)',
       'title.off': 'Off — click to turn on Chinese reasoning for this chat (reply language unchanged)',
       hint: 'Applies only to this conversation. Off by default; the choice is stored with this conversation.',

@@ -1,6 +1,6 @@
 {
   "name": "dsh-zh-thinking-toggle",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A per-conversation switch beside the DSH composer that asks the model to reason in Simplified Chinese; default off, persisted in the session log.",
   "keywords": [
     "dsh-plugin",

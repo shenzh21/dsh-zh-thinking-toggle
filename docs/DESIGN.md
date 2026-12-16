@@ -58,7 +58,7 @@ done err:  pending = null
 ### 3. UI：输入框工具行左侧的 compact switch
 
 - Slot：`conversation.input.left`，order `20`（在 `agent-preset` 之后），`locale` 绑定独立命名空间。
-- 标签：可见文字为「本对话中文思考」，让作用域不依赖悬停才可见；`title` / `aria-label` 补充“只约束内部推理、不改变回复语言；仅当前对话，新对话默认关闭，状态随对话保存”。
+- 标签：可见文字保持简短，为「中文思考」；`title` / `aria-label`（「中文思考（仅当前对话）」）补充作用域与效果：“只约束内部推理、不改变回复语言；仅当前对话，新对话默认关闭，状态随对话保存”。这是按用户反馈做的取舍：不在可见标签里额外加“本对话”三字。
 - 组件：`role="switch"` + `aria-checked` + `aria-label` + `title` + `aria-busy`；忙碌时用 `aria-disabled`（不用原生 `disabled`，保住键盘焦点）并显示「切换中…」；错误用 `role="alert"`，原因同时进入可见文本（截断）和 title；焦点环只在 `:focus-visible` 匹配时显示，鼠标点击不常驻外环。
 - 状态：`useProjection('zh-thinking-toggle')`。
 - 动作：`ctx.remote.commands.execute(sessionId, '/zh-thinking on|off', [])`。
@@ -77,14 +77,14 @@ done err:  pending = null
 独立只读 UI/UX 评审确认：位置、默认关闭、开启态辨识和基础 ARIA 达标。根据其发现做了上述修订：
 
 1. **原全量隐藏会吞掉 `/zh-thinking status` 和错误** → 改成成功 `on/off` 才隐藏，查询/错误用紧凑反馈行显示；实测状态与红色错误行均可见。
-2. **作用域和效果只藏在悬停 title** → 标签改为「本对话中文思考」，title 明确“内部推理/不改变回复”。
+2. **作用域和效果只藏在悬停 title** → 评审时曾把标签加长为「本对话中文思考」并明确 title；之后按用户反馈改回短标签「中文思考」，作用域由 title / `aria-label` 说明，title 明确“内部推理/不改变回复”。可见标签因此不直接写作用域，这是已知取舍。
 3. **忙碌/错误/焦点可访问性** → `aria-disabled` 保持焦点、忙碌文案、可见错误文本与 `role="alert"`、`:focus-visible` 焦点环。
 4. **残留（未彻底解决）**：成功的 `on/off` 节点虽然内容为空，但 `CommandNodeView` 的 `.callRow` 包装仍留在 Chat flow，可能带入少量流间距；DSH 0.3.0-rc.2 没有公开的 silent-command / 节点过滤钩子。当前实拍间距正常，若上游提供节点可见性过滤或改用非命令持久化通道，可做到完全零占位。
 
 ## 验证清单
 
 - [x] 安装后插件 applied；客户端 slot `zh-thinking-toggle` active，Host 投影注册成功。
-- [x] 输入框工具行出现「本对话中文思考」开关，新对话默认关闭。
+- [x] 输入框工具行出现「中文思考」开关，新对话默认关闭。
 - [x] 点击开启后投影视图 `enabled: true`，命令事件成功；开关即时更新。
 - [x] 开启的会话下一轮 system prompt + required 运行时上下文包含中文思考规则，reasoning 实际转为中文。
 - [x] 关闭后投影 `enabled: false`，运行时上下文不含该规则，系统段撤回。
@@ -92,8 +92,8 @@ done err:  pending = null
 - [x] 禁用/启用插件（Host 重载）后，开启对话通过日志投影恢复为开启。
 - [x] 子代理/分叉继承规则由单元测试覆盖；显式关闭覆盖继承。
 - [ ] 完整桌面进程重启（未执行：当时有其他会话运行中；状态在持久日志中，按恢复重放设计保留）。
-- [x] 开关成功回执不再在聊天中留下可见行；最终开启后没有新增成功回执（见 [docs/screenshots/02-enabled-status-feedback.png](screenshots/02-enabled-status-feedback.png)）。
-- [x] 手动 `status` 与非法参数仍可见：同一张最终截图里保留了正常状态行与红色用法错误（均为手动输入产生）。
+- [x] 开关成功回执不再在聊天中留下可见行；真实会话验证开启后没有新增成功回执（最终短标签见 [docs/screenshots/02-composer-switch.png](screenshots/02-composer-switch.png)）。
+- [x] 手动 `status` 与非法参数仍可见：真实会话中正常状态行与红色用法错误均正常显示（均为手动输入产生）；旧的成功回执行在客户端加载新视图后消失。
 - [x] 标签写清作用域；忙碌/错误/焦点处理按评审建议更新（代码审查，未单独做强制使用读屏器的测试）。
 - [x] 最终规则无任何长度/篇幅/深度要求；运行时上下文快照核对通过，随后「1」回合 reasoning 为完整的四句中文分析，长短随任务而定。
 - [ ] 彻底消除隐藏命令节点的 flow 占位（需上游 silent-command 接口或不同持久化通道；当前实现仍保留空包装）。
